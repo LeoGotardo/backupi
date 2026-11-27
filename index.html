@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>backupi</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" /><path d="M10 7v3M13 7v3M16 8v2" /></svg>
+          </span>
+          <h1>backupi</h1>
+        </div>
+        <div class="top-tools">
+          <div id="modes" class="seg" role="group" aria-label="Modo" data-i18n-aria="mode">
+            <button type="button" id="mode-backup" aria-pressed="true" data-i18n="modeBackup">Fazer backup</button>
+            <button type="button" id="mode-write" aria-pressed="false" data-i18n="modeWrite">Gravar imagem</button>
+          </div>
+          <button type="button" id="open-settings" class="icon-btn" aria-label="Configurações" title="Configurações" data-i18n-aria="openSettings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          </button>
+          <button type="button" id="close-settings" class="btn" data-i18n="done" hidden>Concluído</button>
+        </div>
+      </header>
+
+      <section id="settings-view" class="settings" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title" class="settings-title" data-i18n="settings">Configurações</h2>
+
+        <div class="sec">
+          <h2 id="lang-heading" data-i18n="language">Idioma</h2>
+          <div class="seg seg-full" role="group" aria-labelledby="lang-heading">
+            <button type="button" data-lang="auto" aria-pressed="true" data-i18n="langAuto">Automático</button>
+            <button type="button" data-lang="pt" aria-pressed="false">Português</button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
+          </div>
+          <span class="field-hint" data-i18n="langAutoHint">Automático segue o idioma do sistema.</span>
+        </div>
+
+        <div class="sec">
+          <h2 id="theme-heading" data-i18n="theme">Tema</h2>
+          <div class="seg seg-full" role="group" aria-labelledby="theme-heading">
+            <button type="button" data-theme-choice="light" aria-pressed="true" data-i18n="themeLight">Claro</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="themeDark">Escuro</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2 id="save-dir-heading" data-i18n="saveDir">Pasta padrão para salvar backups</h2>
+          <div class="file-row">
+            <div id="save-dir" class="file" aria-labelledby="save-dir-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" /></svg><span id="save-dir-label" class="file-label"></span></div>
+            <button type="button" id="reset-save-dir" class="icon-btn" aria-label="Voltar ao padrão do sistema" title="Voltar ao padrão do sistema" data-i18n-aria="resetDir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            <button type="button" id="pick-save-dir" class="btn" data-i18n="choose">Escolher…</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2 id="open-dir-heading" data-i18n="openDir">Pasta padrão para abrir imagens</h2>
+          <div class="file-row">
+            <div id="open-dir" class="file" aria-labelledby="open-dir-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" /></svg><span id="open-dir-label" class="file-label"></span></div>
+            <button type="button" id="reset-open-dir" class="icon-btn" aria-label="Voltar ao padrão do sistema" title="Voltar ao padrão do sistema" data-i18n-aria="resetDir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            <button type="button" id="pick-open-dir" class="btn" data-i18n="choose">Escolher…</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="main-view" class="main-view">
+      <section class="sec">
+        <div class="sec-head">
+          <h2 id="card-heading">Cartão</h2>
+          <div class="sec-tools">
+            <span id="list-note" class="list-note" hidden>
+              <svg id="lock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+              <span id="list-note-text"></span>
+            </span>
+            <button type="button" id="refresh" class="icon-btn" aria-label="Atualizar lista" title="Atualizar lista" data-i18n-aria="refreshList">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cards" class="cards" role="radiogroup" aria-labelledby="card-heading"></div>
+        <div id="cards-none" class="cards-none" hidden>
+          <span class="none-title" data-i18n="noneTitle">Nenhum cartão encontrado</span>
+          <span id="cards-none-text" class="none-text"></span>
+        </div>
+      </section>
+
+      <div id="backup-fields" class="fields">
+        <section class="sec">
+          <h2 id="format-heading" data-i18n="format">Formato</h2>
+          <div class="formats" role="radiogroup" aria-labelledby="format-heading">
+            <label class="opt">
+              <span class="opt-row"><input type="radio" name="format" value="img.zst" checked /><span class="mono">.img.zst</span></span>
+              <span class="opt-desc" data-i18n="fmtZst">Menor e mais rápido. Este app grava de volta.</span>
+            </label>
+            <label class="opt">
+              <span class="opt-row"><input type="radio" name="format" value="zip" /><span class="mono">.zip</span></span>
+              <span class="opt-desc" data-i18n="fmtZip">Abre em qualquer sistema. Um pouco maior e mais lento.</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2 id="save-heading" data-i18n="saveTo">Salvar em</h2>
+          <div class="file-row">
+            <div id="save-file" class="file" aria-labelledby="save-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" /><path d="M14 3v4h4" /></svg>
+              <span id="save-label" class="file-label"></span>
+            </div>
+            <button type="button" id="pick-save" class="btn" data-i18n="choose">Escolher…</button>
+          </div>
+        </section>
+      </div>
+
+      <section id="write-fields" class="sec" hidden>
+        <h2 id="image-heading" data-i18n="image">Imagem</h2>
+        <div class="file-row">
+          <div id="image-file" class="file" aria-labelledby="image-heading">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" /><path d="M14 3v4h4" /></svg>
+            <span id="image-label" class="file-label"></span>
+          </div>
+          <button type="button" id="pick-image" class="btn" data-i18n="choose">Escolher…</button>
+        </div>
+      </section>
+
+      <div class="bottom">
+        <div id="notice" class="box notice" role="alert" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z" /><path d="M12 10v4M12 17h.01" /></svg>
+          <span id="notice-text"></span>
+        </div>
+
+        <div id="result" class="box result" role="status" hidden>
+          <svg data-kind="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5L16 9.5" /></svg>
+          <svg data-kind="warn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z" /><path d="M12 10v4M12 17h.01" /></svg>
+          <svg data-kind="cancel" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></svg>
+          <svg data-kind="error" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg>
+          <div class="result-body">
+            <span id="result-title" class="result-title" hidden data-i18n="errTitle">Não foi possível concluir</span>
+            <span id="result-text" class="result-text"></span>
+          </div>
+        </div>
+
+        <div id="idle" class="idle">
+          <button type="button" id="start" class="primary">Fazer backup</button>
+          <span id="start-hint" class="start-hint"></span>
+        </div>
+
+        <div id="confirm" class="confirm" role="alertdialog" aria-labelledby="cf-title" aria-describedby="cf-text" hidden>
+          <div class="confirm-msg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z" /><path d="M12 10v4M12 17h.01" /></svg>
+            <div class="confirm-text">
+              <span id="cf-title" class="confirm-title" data-i18n="cfTitle">Apagar o cartão e gravar a imagem?</span>
+              <p id="cf-text"><span data-i18n="cfBefore">Tudo em </span><strong id="cf-card"></strong><span data-i18n="cfAfter"> será apagado.</span></p>
+              <span id="cf-letters" class="confirm-letters" hidden></span>
+            </div>
+          </div>
+          <div class="buttons">
+            <button type="button" id="cf-no" class="btn" data-i18n="cancel">Cancelar</button>
+            <button type="button" id="cf-yes" class="danger" data-i18n="eraseWrite">Apagar e gravar</button>
+          </div>
+        </div>
+
+        <div id="progress" class="progress" hidden>
+          <div id="steps" class="steps" hidden>
+            <span id="step1" class="step"><span class="dot"></span><span data-i18n="stepWrite">Gravando</span></span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span id="step2" class="step"><span class="dot"></span><span data-i18n="stepVerify">Verificando</span></span>
+            <span id="step-n" class="step-n"></span>
+          </div>
+
+          <div id="auth" class="auth" hidden>
+            <div class="auth-head">
+              <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M21 12a9 9 0 0 0-9-9" /></svg>
+              <span class="auth-title" data-i18n="authTitle">Aguardando autorização…</span>
+            </div>
+            <span id="auth-text" class="auth-text"></span>
+            <div class="auth-bar" aria-hidden="true"></div>
+          </div>
+
+          <div id="running" class="running" hidden>
+            <div class="run-head">
+              <span id="phase" class="phase"></span>
+              <span id="pct" class="pct"></span>
+            </div>
+            <div id="bar" class="bar" role="progressbar" aria-labelledby="phase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="bar-fill"></div>
+            </div>
+            <div class="run-stats">
+              <span id="remaining"></span>
+              <span id="speed"></span>
+            </div>
+          </div>
+
+          <div class="progress-foot">
+            <span id="progress-note"></span>
+            <button type="button" id="cancel" class="btn">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div id="close-dialog" class="overlay" hidden>
+      <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="fj-title" aria-describedby="fj-text">
+        <h2 id="fj-title"></h2>
+        <p id="fj-text"></p>
+        <div class="buttons">
+          <button type="button" id="fj-keep" class="btn" data-i18n="continue">Continuar</button>
+          <button type="button" id="fj-abort" class="danger" data-i18n="stopClose">Interromper e fechar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
